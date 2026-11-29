@@ -1,7 +1,7 @@
 ---
 title: "Ferry"
 description: "Master-data migrations from legacy ERPs to Business Central."
-date: "November 2026 - present"
+date: "October 2026 - present"
 link: "/work/ferry"
 preview: "https://www.getferry.eu"
 tags: ["React", "Vite", "Hono", "PostgreSQL", "Python", "Pydantic", "Drizzle", "OpenAPI", "Docker", "Turborepo"]
