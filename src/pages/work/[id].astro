@@ -50,7 +50,7 @@ function canonicalFor() {
                         <h3 class="text-2xl">{project.data.date}</h3>
                         <h1>{project.data.title}</h1>
                         <div class="flex flex-row gap-1 mb-5">{(project.data.tags ?? []).map((tag, index) => {
-                            return(<div class="px-2 bg-amber-50 py-0.5 rounded-4xl border text-sm border-zinc-200">
+                            return(<div class="px-2 bg-amber-50 dark:bg-amber-950/40 py-0.5 rounded-4xl border text-sm border-zinc-200">
                                 {tag}
                             </div>)
                         })}</div>

@@ -27,13 +27,35 @@
 }
 
 
+/* dark mode follows the OS: flip the zinc scale + white/black so every hardcoded zinc utility adapts */
+:root {
+    color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-white: oklch(20% 0.006 285.885);
+        --color-black: #fff;
+        --color-zinc-50: oklch(20% 0.006 285.885);
+        --color-zinc-100: oklch(25% 0.006 285.885);
+        --color-zinc-200: oklch(31% 0.006 286.033);
+        --color-zinc-300: oklch(39% 0.013 285.805);
+        --color-zinc-400: oklch(44.2% 0.017 285.786);
+        --color-zinc-600: oklch(70.5% 0.015 286.067);
+        --color-zinc-700: oklch(87.1% 0.006 286.286);
+        --color-zinc-800: oklch(92% 0.004 286.32);
+        --color-zinc-900: oklch(96.7% 0.001 286.375);
+        --color-zinc-950: oklch(98.5% 0 0);
+    }
+}
+
 body {
-    @apply font-google-sans select-none text-zinc-800 overflow-hidden bg-amber-50/30 p-7 max-md:p-4 w-screen h-screen flex flex-col gap-5 min-w-0 min-h-0 flex-1;
+    @apply font-google-sans select-none text-zinc-800 overflow-hidden bg-white p-7 max-md:p-4 w-screen h-screen flex flex-col gap-5 min-w-0 min-h-0 flex-1;
    
 
 }
 ::selection {
-    color: white;
+    color: var(--color-white);
     background-color:  var(--color-zinc-800);
 }
 
@@ -118,7 +140,7 @@ body {
 }
 
 h1 {
-    @apply font-georgia;
+    @apply font-georgia tracking-tight leading-tight;
     font-size: clamp(2.25rem, 8vw, 4rem);
 }
 
