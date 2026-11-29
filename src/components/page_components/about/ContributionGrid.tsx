@@ -74,7 +74,7 @@ function calcColor(count: number) {
     if(count >= 1) {
         return "oklch(87.9% 0.169 91.605)"   // amber-200
     }
-    return "oklch(92% 0.004 286.32)"         // zinc-200 — clearly "no activity"
+    return "var(--color-zinc-200)"            // zinc-200, follows dark mode — clearly "no activity"
 }
 ContributionGrid.displayName = "ContributionGrid"
 export default ContributionGrid;
