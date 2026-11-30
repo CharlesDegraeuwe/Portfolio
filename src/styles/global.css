@@ -15,8 +15,12 @@
 
 body {
     @apply font-roboto uppercase min-h-screen flex flex-col;
-    background: var(--bg);
     color: var(--fg);
+    --grid-line: color-mix(in oklab, var(--fg) 2%, transparent);
+    background:
+        linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+        var(--bg);
 }
 
 ::selection {
