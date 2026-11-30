@@ -1,278 +1,33 @@
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
-@import url("https://use.typekit.net/fus0igp.css");
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;600&family=Reenie+Beanie&display=swap');
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
-
-.google-sans {
-    font-family: "Google Sans", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
-    font-variation-settings: "GRAD" 0;
-}
-
-
-.roboto-mono {
-    font-family: "Roboto Mono", monospace;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
-}
-
 
 @theme {
-    --font-google-sans: "Google Sans", sans-serif;
-    --font-georgia: "georgia", sans-serif;
     --font-roboto: "Roboto Mono", monospace;
+    --font-hand: "Reenie Beanie", cursive;
 }
 
-
-/* dark mode follows the OS: flip the zinc scale + white/black so every hardcoded zinc utility adapts */
 :root {
-    color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --color-white: oklch(20% 0.006 285.885);
-        --color-black: #fff;
-        --color-zinc-50: oklch(20% 0.006 285.885);
-        --color-zinc-100: oklch(25% 0.006 285.885);
-        --color-zinc-200: oklch(31% 0.006 286.033);
-        --color-zinc-300: oklch(39% 0.013 285.805);
-        --color-zinc-400: oklch(44.2% 0.017 285.786);
-        --color-zinc-600: oklch(70.5% 0.015 286.067);
-        --color-zinc-700: oklch(87.1% 0.006 286.286);
-        --color-zinc-800: oklch(92% 0.004 286.32);
-        --color-zinc-900: oklch(96.7% 0.001 286.375);
-        --color-zinc-950: oklch(98.5% 0 0);
-    }
+    color-scheme: light;
+    --bg: #e6e6e0;
+    --fg: #2a2a28;
+    --accent: #e07b39;
 }
 
 body {
-    @apply font-google-sans select-none text-zinc-800 overflow-hidden bg-white p-7 max-md:p-4 w-screen h-screen flex flex-col gap-5 min-w-0 min-h-0 flex-1;
-   
-
+    @apply font-roboto uppercase min-h-screen flex flex-col;
+    background: var(--bg);
+    color: var(--fg);
 }
+
 ::selection {
-    color: var(--color-white);
-    background-color:  var(--color-zinc-800);
+    color: var(--bg);
+    background-color: var(--fg);
 }
 
-#header_container {
-    @apply w-full h-6 z-100 flex items-center justify-between
+.hand {
+    @apply font-hand normal-case;
 }
 
-.header_burger_btn {
-    @apply relative z-50 flex h-6 w-6 max-w-6 cursor-pointer items-center justify-center;
+.link {
+    @apply underline underline-offset-2 hover:opacity-60 transition-opacity;
 }
-
-.header_burger_btn > div {
-    @apply absolute h-px w-full rounded-3xl bg-zinc-900 transition-all duration-500;
-}
-
-.header_burger_btn > div:first-child {
-    @apply mb-4;
-}
-
-.active > div:first-child {
-    @apply rotate-45 mb-0 bg-white;
-}
-
-.active > div:last-child {
-    @apply -rotate-45 bg-white;
-}
-
-.burger_menu {
-    @apply fixed inset-0 z-20 text-white;
-    pointer-events: none;
-}
-
-/* expanding circle, origin at the burger button */
-.burger_menu::before {
-    content: "";
-    @apply absolute rounded-full bg-zinc-950;
-    top: 40px;
-    left: 40px;
-    width: 300vmax;
-    height: 300vmax;
-    transform: translate(-50%, -50%) scale(0);
-    transform-origin: center;
-    transition: transform 700ms ease;
-}
-
-.burger_active {
-    pointer-events: auto;
-}
-
-.burger_active::before {
-    transform: translate(-50%, -50%) scale(1);
-}
-
-.burger_menu_outer_container {
-    @apply absolute inset-0 flex justify-center items-center;
-}
-
-.burger_menu_outer_container > div {
-    @apply max-w-200 w-1/2 max-md:w-4/5 max-h-100 h-fit flex flex-row max-md:flex-col gap-0 max-md:gap-10 justify-between
-}
-
-.burger_menu_outer_container > div > div:first-child {
-    @apply flex flex-col justify-between relative;
-}
-
-.burger_menu_outer_container > div > div:first-child > a {
-    @apply hover:translate-x-2 transition-transform duration-200 font-georgia;
-    font-size: clamp(2.5rem, 10vw, 4rem);
-    text-decoration: none;
-}
-
-.burger_menu_outer_container > div > div:last-child {
-    @apply flex flex-col items-end gap-3;
-}
-
-.burger_menu_outer_container > div > div:last-child > a {
-    @apply text-lg opacity-75 hover:opacity-100 transition-opacity duration-300;
-}
-
-.burger_menu_outer_container > div > div:last-child > span {
-    @apply opacity-50 text-xs tracking-wider mb-2 font-roboto;
-}
-
-h1 {
-    @apply font-georgia tracking-tight leading-tight;
-    font-size: clamp(2.25rem, 8vw, 4rem);
-}
-
-h2 {
-    font-size: 1.2rem;
-    opacity: 50%;
-    font-weight: 200;
-}
-
-h3 {
-    @apply tracking-wider uppercase font-medium font-roboto;
-    font-size: 0.75rem;
-    opacity: 40%;
-}
-
-a {
-    font-size: 1rem;
-}
-
-.home_a {
-    position: relative;
-    text-decoration: none;
-}
-
-.home_a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 1px;
-    background: currentColor;
-
-
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
-}
-
-.home_a:hover::after {
-    transform: scaleX(1);
-}
-
-main {
-    @apply max-w-400 w-1/2 max-md:w-full flex max-md:flex-col gap-10 max-md:gap-6 h-full;
-}
-
-.main-page {
-    @apply py-20;
-}
-
-/* article scroll container + anchor offset for the TOC links */
-.article-scroll {
-    scroll-behavior: smooth;
-}
-
-.article-scroll :is(h1, h2, h3) {
-    scroll-margin-top: 1.5rem;
-}
-
-.scroll-hidden {
-    scroll-behavior: smooth;
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-}
-
-.scroll-hidden::-webkit-scrollbar {
-    display: none;
-}
-
-section, article {
-    @apply max-w-200 w-2/3 max-md:w-full;
-}
-
-/* article body (markdown -> prose) */
-.prose {
-    @apply text-zinc-700 leading-relaxed;
-}
-
-.prose :is(h2, h3, h4) {
-    @apply font-georgia text-zinc-900;
-}
-
-.prose h2 {
-    @apply text-3xl mt-12 mb-4;
-}
-
-.prose h3 {
-    @apply text-xl mt-8 mb-3;
-}
-
-.prose p {
-    @apply my-4;
-}
-
-.prose a {
-    @apply text-zinc-900 underline underline-offset-4 decoration-zinc-300 hover:decoration-zinc-900 transition-colors;
-}
-
-.prose ul {
-    @apply list-disc pl-5 my-4 marker:text-zinc-400;
-}
-
-.prose ol {
-    @apply list-decimal pl-5 my-4 marker:text-zinc-400;
-}
-
-.prose li {
-    @apply my-1;
-}
-
-.prose blockquote {
-    @apply border-l-2 border-zinc-300 pl-4 italic text-zinc-500 my-6;
-}
-
-.prose code {
-    @apply font-roboto text-sm bg-zinc-100 rounded px-1.5 py-0.5;
-}
-
-.prose pre {
-    @apply font-roboto text-sm bg-zinc-950 text-zinc-100 rounded-xl p-4 my-6 overflow-x-auto;
-}
-
-.prose pre code {
-    @apply bg-transparent p-0;
-}
-
-.prose img {
-    @apply rounded-xl my-6 border border-zinc-200;
-}
-
-.prose hr {
-    @apply border-zinc-200 my-10;
-}
-
