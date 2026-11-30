@@ -1,6 +1,6 @@
 ---
 title: "Ferry"
-description: "Master-data migrations from legacy ERPs to Business Central."
+description: "ERP migrations to Business Central"
 date: "October 2026 - present"
 link: "/work/ferry"
 preview: "https://www.getferry.eu"
