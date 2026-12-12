@@ -1,71 +1,9 @@
 ---
-import {getCollection} from "astro:content";
-import {GitBranch, Camera, FileText} from "@lucide/astro";
+import Hero from '../components/page_components/home/Hero.astro';
 import RootLayout from "../layouts/RootLayout.astro";
 
-const work = (await getCollection("work")).sort((a, b) => a.data.index - b.data.index);
-const isProject = (w: typeof work[number]) => w.data.types?.includes("project");
-const current = work.filter((w) => !isProject(w));
-// own ventures (co-founded) also count as projects
-const projects = work.filter((w) => isProject(w) || w.data.types?.includes("co-founder"));
-const stack = [...new Set(work.flatMap((w) => w.data.tags))].sort((a, b) => a.localeCompare(b));
-const year = new Date().getFullYear();
 ---
 
 <RootLayout title="Charles Degraeuwe">
-    <main class="w-full max-w-5xl mx-auto px-4 md:px-8 py-6 flex-1 flex flex-col">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12 text-sm">
-            <div class="flex flex-col">
-                <h1 class="h-20 flex items-baseline gap-2 font-semibold">
-                    Charles Degraeuwe - <span class="hand text-4xl font-normal">{year}</span>
-                </h1>
-                <h2 class="hand text-4xl border-b-[3px] border-current pb-1 mt-10">Currently @</h2>
-                <ul class="mt-8 space-y-1 tracking-widest">
-                    {current.map((w) => (
-                        <li><a class="hover:opacity-60" href={w.data.preview}>{w.data.title}</a>
-                            <span class="opacity-50"> - {w.data.types?.join(", ")}</span></li>
-                    ))}
-                </ul>
-            </div>
-            <div class="flex flex-col">
-                <p class="h-20 font-semibold">Ghent, Belgium<br/>HOGENT<br/>Full stack</p>
-                <h2 class="hand text-4xl border-b-[3px] border-current pb-1 mt-10">Projects</h2>
-                <ul class="mt-8 space-y-1 tracking-widest">
-                    {projects.map((w) => (
-                        <li><a class="hover:opacity-60" href={w.data.preview}>{w.data.title}</a>
-                            <span class="opacity-50"> - {w.data.description}</span></li>
-                    ))}
-                </ul>
-            </div>
-            <div class="flex flex-col">
-                <p class="h-20 flex flex-col items-start font-semibold">
-                    <a id="email" class="link" href="#">Email me@</a>
-                    <a class="link" href="/resume/Charles Degraeuwe - Full Stack Developer.pdf">Resume&gt;</a>
-                </p>
-                <h2 class="hand text-4xl border-b-[3px] border-current pb-1 mt-10">Stack</h2>
-                <ul class="mt-8 space-y-1 tracking-widest">
-                    {stack.map((s) => <li>{s}</li>)}
-                </ul>
-            </div>
-        </div>
-
-        <footer class="mt-auto pt-24 flex items-center justify-between text-sm font-semibold normal-case">
-            <span class="flex items-center gap-6">
-                <span class="size-4 rounded-full" style="background: var(--accent)"></span>
-                © {year} Charles Degraeuwe. All Rights Reserved.
-            </span>
-            <span class="flex gap-5">
-                <a href="https://github.com/CharlesDegraeuwe" aria-label="GitHub" class="hover:opacity-60"><GitBranch size="17"/></a>
-                <a href="https://www.instagram.com/charles.dgrw/" aria-label="Instagram" class="hover:opacity-60"><Camera size="17"/></a>
-                <a href="/resume/Charles Degraeuwe - Full Stack Developer.pdf" aria-label="Resume" class="hover:opacity-60"><FileText size="17"/></a>
-            </span>
-        </footer>
-    </main>
+	<Hero />
 </RootLayout>
-
-<script>
-    // caesar-shifted by -1, same trick as the old footer
-    const shifted = "lzhksn:bgzqkdr.cdfqzdtvd@hbkntc.bnl";
-    const email = shifted.replace(/[a-z]/g, (c) => String.fromCharCode(((c.charCodeAt(0) - 96) % 26) + 97));
-    document.getElementById("email")!.setAttribute("href", email);
-</script>
