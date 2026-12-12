@@ -1,6 +1,6 @@
 ---
 title: "Studo"
-description: "Active recall study platform"
+description: "A study platform for active recall and exam preparation."
 date: "2025 to Present"
 link: "/work/studo"
 tags: ["NextJS", "NestJS", "Rust", "Astro", "Postgres"]

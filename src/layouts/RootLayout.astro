@@ -1,5 +1,7 @@
 ---
+import Header from "../components/page_components/layout/header/Header.tsx";
 import '../styles/global.css';
+import Footer from "../components/page_components/layout/footer/Footer.tsx";
 
 interface Props {
     title: string;
@@ -87,7 +89,11 @@ const baseSchema = {
         <script type="application/ld+json" set:html={JSON.stringify(baseSchema)} />
         {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
     </head>
-    <body>
-        <slot/>
+    <body class="min-w-screen min-h-screen flex">
+        <Header client:load/>
+        <div class="relative page-content min-w-0 flex-1 min-h-0 flex items-center justify-center scroll-hidden">
+            <slot/>
+        </div>
+        <Footer client:load/>
     </body>
 </html>
