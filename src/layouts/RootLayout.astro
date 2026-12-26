@@ -2,6 +2,7 @@
 import Header from "../components/page_components/layout/header/Header.tsx";
 import '../styles/global.css';
 import Footer from "../components/page_components/layout/footer/Footer.tsx";
+import Copyright from "../components/page_components/layout/footer/Copyright.astro";
 
 interface Props {
     title: string;
@@ -67,7 +68,6 @@ const baseSchema = {
         <meta name="description" content={description} />
         <link rel="canonical" href={canonical} />
         {noindex && <meta name="robots" content="noindex, follow" />}
-
         <meta property="og:type" content="website" />
         <meta property="og:title" content={fullTitle} />
         <meta property="og:description" content={description} />
@@ -94,6 +94,8 @@ const baseSchema = {
         <div class="relative page-content min-w-0 flex-1 min-h-0 flex items-center justify-center scroll-hidden">
             <slot/>
         </div>
-        <Footer client:load/>
+        <Footer client:load>
+            <Copyright server:defer slot="copyright"/>
+        </Footer>
     </body>
 </html>

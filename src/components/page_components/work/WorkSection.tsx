@@ -21,15 +21,15 @@ const WorkSection = ({projects}: { projects: Project[] }) => {
             <section className={"flex border-y border-zinc-200 flex-col divide-y divide-zinc-200 w-full"}>
                 {sorted.map((section, index) => {
                     return (
-                        <AnimateOnMount delay={(index + 1) * 100}>
-                            <a href={section.link} key={section.title + index}
+                        <AnimateOnMount key={section.title + index} delay={(index + 1) * 100}>
+                            <a href={section.link}
                                className={"w-full h-fit py-6 md:py-10 group flex flex-row opacity-100 items-center gap-4 md:gap-10"}>
                                 <span>{index + 1}</span>
                                 <div className={"flex flex-col gap-1 min-w-0 flex-1"}>
                                     <div className={"flex flex-row items-center gap-3"}>
                                         <span className={"font-georgia text-xl md:text-3xl"}>{section.title}</span>
                                         {section.types?.map(type => (
-                                            <span
+                                            <span key={type}
                                                 className={classNames("px-2.5 capitalize text-[13px] rounded-full py-px shadow-sm font-medium",
                                                     type === "project" ? "bg-amber-200/75 text-amber-700 " :
                                                         type.toLowerCase() === "w.i.p." ? "shadow-none text-xs opacity-50 border" :

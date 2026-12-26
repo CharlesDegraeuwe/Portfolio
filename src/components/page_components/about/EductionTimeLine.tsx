@@ -17,13 +17,13 @@ const OPLEIDING = [
         startDate: 2027,
         endDate: 2029,
         title: "Bridge years for mathematics & science",
-        description: "UGent, \nbridging program to transition into an engineering degree",
+        description: "KU Leuven, \nbridging program to transition into an engineering degree",
     },
     {
         startDate: 2029,
         endDate: 2031,
         title: "Master in Engineering: Computer Science",
-        description: "UGent, \nspecializing in software engineering and systems design",
+        description: "KU Leuven, \nspecializing in software engineering and systems design",
     },
 ]
 const EductionTimeLine = () => {

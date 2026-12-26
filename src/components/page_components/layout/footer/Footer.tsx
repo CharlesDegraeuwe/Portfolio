@@ -1,13 +1,13 @@
 import {Mail, GitBranch} from "lucide-react";
 import {navigate} from "astro:transitions/client";
+import type {ReactNode} from "react";
 
-const Footer = () => {
+const Footer = ({copyright}: { copyright?: ReactNode }) => {
     const string = "lzhksn:bgzqkdr.cdfqzdtvd@hbkntc.bnl";
     const generateEmail = () => {
         const shifted = shiftString(string)
         navigate(shifted);
     }
-    const year = new Date().getFullYear();
     return (<div className={"min-w-0 h-fit flex opacity-50 gap-13 flex-row items-center justify-between"}>
         <div className={"flex flex-row items-center gap-1"}>
             <button
@@ -22,8 +22,7 @@ const Footer = () => {
                 <GitBranch size={12}/> <span className={"text-xs"}>GitHub</span>
             </a>
         </div>
-        <span
-            className={"text-xs items-center flex flex-row"}>© 2026 {year != 2026 && "- " + year} Charles Degraeuwe</span>
+        {copyright}
     </div>)
 }
 
