@@ -236,6 +236,11 @@ section, article {
     @apply my-4;
 }
 
+/* typography plugin hardcodes these colors, so they don't follow the dark-mode zinc flip */
+.prose strong {
+    @apply text-zinc-900;
+}
+
 .prose a {
     @apply text-zinc-900 underline underline-offset-4 decoration-zinc-300 hover:decoration-zinc-900 transition-colors;
 }
@@ -257,7 +262,7 @@ section, article {
 }
 
 .prose code {
-    @apply font-roboto text-sm bg-zinc-100 rounded px-1.5 py-0.5;
+    @apply font-roboto text-sm text-zinc-900 bg-zinc-100 rounded px-1.5 py-0.5;
 }
 
 .prose pre {
@@ -265,7 +270,7 @@ section, article {
 }
 
 .prose pre code {
-    @apply bg-transparent p-0;
+    @apply bg-transparent text-inherit p-0;
 }
 
 .prose img {

@@ -3,10 +3,10 @@ title: "Studo"
 description: "A study platform for active recall and exam preparation."
 date: "2025 to Present"
 link: "/work/studo"
-tags: ["NextJS", "NestJS", "Rust", "Astro", "Postgres"]
+tags: ["React", "NestJS", "Rust", "Postgres", "pgvector"]
 index: 1
 preview: "https://studo.study"
-types: ["project", "W.I.P."]
+types: ["project"]
 ---
 
 
@@ -34,8 +34,8 @@ So a fast, memory-safe worker tier keeps throughput high without dragging the No
 The workers extract and structure content, embed it, and write the results back into the database.
 
 For search and retrieval I use **pgvector** directly in Postgres rather than a separate vector database. 
-Keeping embeddings next to the relational data means one source of truth and no extra system to sync or operate,
-querying is also much easier, because Drizzle also supports vector rows
+Keeping embeddings next to the relational data means one source of truth and no extra system to sync or operate.
+The Rust workers write the embeddings straight into Postgres through the `pgvector` crate on top of Diesel, so the vectors live in the same tables the API already queries,
 and I'm also a broke student, so running a separate Qdrant instance doesn't fit in the budget. 
 
 ## The Flow data model
@@ -50,15 +50,15 @@ which represents an entire, real course: its documents, planning and studying in
 
 ## Frontend & study experience
 
-The frontend is a Next.js app with multiple study modes, studying groups and a Notion like course tool. 
-Why choose Next and not just plain React? In the beginning this was purely to optimize SEO, but in the meantime the marketing site's framework has been shifted to Astro. 
-Switching to NextJS of course has had several other advantages: it works seamless with Vercel, has a really easy routing system and ton of nice Next native api's.
+The frontend is a plain React app (Vite + React Router) with multiple study modes, studying groups and a Notion like course tool. 
+It used to be a Next.js app, purely to optimize SEO. Once the marketing site moved to Astro, that reason was gone: the app itself sits behind a login, so server rendering bought nothing but extra complexity.
+Going back to a plain React SPA made builds faster, deploys simpler and removed a whole server layer from the frontend.
 
 A big challenge in the frontend was the diversity of the uploaded study material, which spans everything from math to chemistry to programming. That's why Studo renders **math (KaTeX)**, **chemistry (mhchem)** and **syntax-highlighted code (Shiki)** natively, so the platform isn't limited to one type of subject.
 
 ## Evolution & infrastructure
 
-Studo has been rebuilt several times as it matured, from a plain HTML prototype, to a Vite/React app, to its current form: a **Next.js + NestJS monorepo** on pnpm and Turborepo. 
+Studo has been rebuilt several times as it matured, from a plain HTML prototype, to a Vite/React app, to Next.js, and back to its current form: a **React + NestJS + Rust monorepo** on pnpm and Turborepo. 
 The monorepo was a response to real pain, sharing types and logic across the web app, mobile app and marketing site was getting fragile.
 Putting everything in one repo with shared packages fixed exactly that.
 
@@ -66,10 +66,10 @@ On the infra side I run a full **CI/CD pipeline** with tag-based production depl
 
 ## Core stack
 
-* **Frontend**: Next.js, TanStack Query, Zustand, Tailwind; Expo + NativeWind for mobile
-* **Backend**: NestJS, Drizzle, Postgres + pgvector, Redis
-* **Workers**: Rust (Diesel), PDFium, Redis streams
-* **Infra**: Vercel, Cloudflare R2, GitHub Actions, Docker
+* **Frontend**: React (Vite), React Router, TanStack Query, Zustand, Tailwind; Flutter for mobile
+* **Backend**: NestJS, Drizzle, Postgres + pgvector, Redis, BullMQ
+* **Workers**: Rust (Diesel, pgvector), PDFium, Redis streams
+* **Infra**: Railway, Docker, Cloudflare R2, GitHub Actions
 
 ## Engineering challenges
 

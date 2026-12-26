@@ -1,0 +1,5 @@
+---
+// server island: year is computed per request instead of frozen at build time
+const year = new Date().getFullYear();
+---
+<span class="text-xs items-center flex flex-row">© 2026 {year != 2026 && "- " + year} Charles Degraeuwe</span>

@@ -19,7 +19,8 @@ type ContributionDay = {
 
 
 interface ContributionGridProps {
-    calendar: ContributionCalendar;
+    // missing = ghost grid with the same 27x7 footprint, shown while the server island loads
+    calendar?: ContributionCalendar;
 }
 
 const ContributionGrid: React.FC<ContributionGridProps> = (props) => {
@@ -31,9 +32,16 @@ const ContributionGrid: React.FC<ContributionGridProps> = (props) => {
                 <GitPullRequestArrow size={15}/>
                 <span><a href="https://github.com/CharlesDegraeuwe" target={"_blank"} className={"hover:underline"}>My GitHub</a> Activity:</span>
             </label>
-            <span className={"font-medium text-sm text-zinc-400"}>{calendar?.totalContributions} total contributions</span>
+            <span className={"font-medium text-sm text-zinc-400"}>{calendar?.totalContributions ?? "…"} total contributions</span>
         </div>
         <div className={"w-full min-h-fit grid-cols-27 border border-zinc-300 rounded-2xl p-3 gap-1.5 md:gap-2 grid bg-white shadow-lg"}>
+            {!calendar && Array.from({length: 27}, (_, index) => (
+                <div key={index} className={"min-w-0 min-h-0 w-full h-full flex-1 flex flex-col gap-1.5 md:gap-2"}>
+                    {Array.from({length: 7}, (_, day) => (
+                        <div key={day} className={"w-full aspect-square rounded-sm bg-zinc-200 animate-pulse"}/>
+                    ))}
+                </div>
+            ))}
             {calendar?.weeks.slice(26, calendar?.weeks.length).map((week, index) => (
                 <div key={index} className={"min-w-0 min-h-0 w-full h-full flex-1 flex flex-col gap-1.5 md:gap-2"}>
                     {week.contributionDays.map((day) => (

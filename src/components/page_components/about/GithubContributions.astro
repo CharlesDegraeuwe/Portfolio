@@ -1,0 +1,44 @@
+---
+import ContributionGrid from "./ContributionGrid";
+
+// server island: fetched per request so contributions stay live while the page itself is prerendered; CDN caches it for an hour
+Astro.response.headers.set("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
+
+const username = "CharlesDegraeuwe";
+
+const query = `
+  query($username: String!) {
+    user(login: $username) {
+      contributionsCollection {
+        contributionCalendar {
+          totalContributions
+          weeks {
+            contributionDays {
+              date
+              contributionCount
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+// GitHub down must not 500 the island; the grid handles a missing calendar
+const json = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${import.meta.env.GITHUB_TOKEN}`,
+    },
+    body: JSON.stringify({
+        query,
+        variables: {username},
+    }),
+}).then((res) => res.json()).catch(() => ({}));
+if (json.errors) {
+    console.error("GitHub API error:", json.errors);
+}
+const calendar = json.data?.user?.contributionsCollection?.contributionCalendar;
+---
+<ContributionGrid client:load calendar={calendar}/>
